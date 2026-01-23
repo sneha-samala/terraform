@@ -1,17 +1,17 @@
 resource "random_pet" "my_pet" {
-  prefix    = "MR"
-  separator = "."
-  length    = 1
+  prefix    = var.random_pet_prefix
+  separator = var.random_pet_separator
+  length    = var.random_pet_length
 }
 
 resource "local_file" "my_pet" {
-  filename = var.filename
+  filename = var.var_filename
 
   # Create content using the random_pet id only once
-  content  = "My pet name is: ${random_pet.my_pet.id}"
+  content  = var.var_content
 
   lifecycle {
     prevent_destroy = true    # Never delete the file
     ignore_changes  = [content]  # Never replace the file if content changes
   }
-}   # <-- closing brace added here
+}
