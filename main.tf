@@ -14,3 +14,4 @@ resource "local_file" "my_pet" {
     prevent_destroy = true    # Never delete the file
     ignore_changes  = [content]  # Never replace the file if content changes
   }
+}   # <-- closing brace added here
