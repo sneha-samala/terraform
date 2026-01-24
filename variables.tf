@@ -1,10 +1,10 @@
-variable "var_filename" {
+variable "pet_filename" {
   description = "File path where the pet file will be created"
   type        = string
-  default     = "pets.txt"
+  default     = "/tmp/pets.txt"
 }
 
-variable "var_content" {
+variable "pet_content" {
   description = "Content to be written into the pet file"
   type        = string
   default     = "My hero is black in colour"
