@@ -17,8 +17,8 @@ pipeline {
         stage('Terraform Init') {
             steps {
                 sh '''
-                    terraform version
-                    terraform init
+                  terraform version
+                  terraform init
                 '''
             }
         }
@@ -26,7 +26,7 @@ pipeline {
         stage('Terraform Plan') {
             steps {
                 sh '''
-                    terraform plan
+                  terraform plan
                 '''
             }
         }
@@ -35,7 +35,6 @@ pipeline {
             steps {
                 script {
                     def userInput = input(
-                        id: 'Proceed',
                         message: 'Approve Terraform Apply?',
                         parameters: [
                             choice(name: 'Confirm', choices: 'Yes\nNo', description: 'Apply Terraform Plan?')
