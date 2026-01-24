@@ -26,28 +26,38 @@ pipeline {
         stage('Terraform Plan') {
             steps {
                 sh '''
-                    terraform plan -out=tfplan
+                    terraform plan
                 '''
             }
         }
 
         stage('Terraform Apply') {
             steps {
-                input message: 'Approve Terraform Apply?', ok: 'Apply'
-                sh '''
-                    terraform apply -auto-approve tfplan
-                '''
+                script {
+                    def userInput = input(
+                        id: 'Proceed',
+                        message: 'Approve Terraform Apply?',
+                        parameters: [
+                            choice(name: 'Confirm', choices: 'Yes\nNo', description: 'Apply Terraform Plan?')
+                        ]
+                    )
+
+                    if (userInput == 'Yes') {
+                        sh 'terraform apply -auto-approve'
+                    } else {
+                        echo "Terraform Apply Skipped"
+                    }
+                }
             }
         }
     }
 
     post {
         success {
-            echo "Terraform pipeline executed successfully."
+            echo "Terraform pipeline executed successfully!"
         }
-
         failure {
-            echo "Terraform pipeline failed."
+            echo "Terraform pipeline failed!"
         }
     }
 }
