@@ -1,13 +1,13 @@
 variable "pet_filename" {
-  description = "File path where the pet file will be created"
+  description = "This is where the pet file will be created"
   type        = string
-  default     = "/tmp/pets.txt"
+  default     = "pets.txt"
 }
 
 variable "pet_content" {
-  description = "Content to be written into the pet file"
+  description = "Content to be written into pet file"
   type        = string
-  default     = "My hero is black in colour"
+  default     = "I love my pet named"
 }
 
 variable "random_pet_prefix" {
@@ -25,5 +25,5 @@ variable "random_pet_separator" {
 variable "random_pet_length" {
   description = "Number of words in the random pet name"
   type        = number
-  default     = 1   # <-- added value
+  default     = 1
 }
