@@ -17,8 +17,8 @@ pipeline {
         stage('Terraform Init') {
             steps {
                 sh '''
-                  terraform version
-                  terraform init
+                    terraform version
+                    terraform init
                 '''
             }
         }
@@ -26,37 +26,37 @@ pipeline {
         stage('Terraform Plan') {
             steps {
                 sh '''
-                  terraform plan
+                    terraform plan
                 '''
+            }
+        }
+
+        stage('Approve Apply') {
+            steps {
+                script {
+                    def userChoice = input(
+                        message: 'Do you want to apply Terraform changes?',
+                        ok: 'Apply'
+                    )
+                }
             }
         }
 
         stage('Terraform Apply') {
             steps {
-                script {
-                    def userInput = input(
-                        message: 'Approve Terraform Apply?',
-                        parameters: [
-                            choice(name: 'Confirm', choices: 'Yes\nNo', description: 'Apply Terraform Plan?')
-                        ]
-                    )
-
-                    if (userInput == 'Yes') {
-                        sh 'terraform apply -auto-approve'
-                    } else {
-                        echo "Terraform Apply Skipped"
-                    }
-                }
+                sh '''
+                    terraform apply -auto-approve
+                '''
             }
         }
     }
 
     post {
         success {
-            echo "Terraform pipeline executed successfully!"
+            echo 'Terraform pipeline executed successfully!'
         }
         failure {
-            echo "Terraform pipeline failed!"
+            echo 'Terraform pipeline failed!'
         }
     }
 }
